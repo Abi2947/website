@@ -1,8 +1,9 @@
 import { motion } from "motion/react";
 import { Github, Linkedin, Mail, Terminal, Code2 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { CvButtons } from "./CvButtons";
 
-export function Hero() {
+export function Hero({ onViewCv }: { onViewCv: () => void }) {
   const [displayedCode, setDisplayedCode] = useState("");
   const [currentLine, setCurrentLine] = useState(0);
 
@@ -10,11 +11,12 @@ export function Hero() {
     "class ComputerEngineer {",
     "  constructor() {",
     '    this.name = "Utsab Gautam";',
-    '    this.role = "Computer Engineer";',
+    '    this.role = "Full Stack Developer & QA";',
     "    this.skills = [",
-    '      "Machine Learning",',
-    '      "Backend Development",',
-    '      "Database Engineering"',
+    '      "React / Next.js",',
+    '      "Node.js / Express",',
+    '      "PostgreSQL / MongoDB",',
+    '      "QA & Testing"',
     "    ];",
     "  }",
     "}",
@@ -84,14 +86,14 @@ export function Hero() {
         style={{ animationDelay: "2s" }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 py-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="space-y-6"
+            className="min-w-0 space-y-6"
           >
             {/* Terminal Header */}
             <motion.div
@@ -114,7 +116,7 @@ export function Hero() {
               <span className="block font-mono text-emerald-400 text-xl">
                 const engineer = {`{`}
               </span>
-              <span className="block bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent pl-8">
+              <span className="block bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent pl-4 sm:pl-8">
                 name: "Utsab Gautam"
               </span>
               <span className="block font-mono text-emerald-400 text-xl">{`}`}</span>
@@ -127,9 +129,9 @@ export function Hero() {
               className="flex items-center gap-3"
             >
               <Code2 className="w-5 h-5 text-cyan-400" />
-              <h2 className="text-slate-300 font-mono">
+              <h2 className="!text-2xl md:!text-4xl text-slate-300 font-mono">
                 <span className="text-emerald-400">&lt;</span>
-                Computer Engineer
+                Full Stack Developer &amp; QA
                 <span className="text-emerald-400">/&gt;</span>
               </h2>
             </motion.div>
@@ -152,10 +154,18 @@ export function Hero() {
               </div>
               <p className="text-slate-400 text-sm leading-relaxed font-mono">
                 <span className="text-emerald-400">// </span>
-                Graduate from Sagarmatha Engineering College, TU. Specializing
-                in Machine Learning, AI Development, Backend Engineering with
-                Node.js, and Database Architecture.
+                Computer Engineer building production systems with MERN and
+                Next.js. Full Stack Developer &amp; QA at Nest Nepal; freelance
+                e-commerce, POS and ERP work.
               </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55 }}
+            >
+              <CvButtons onView={onViewCv} />
             </motion.div>
 
             {/* Social Links */}
@@ -163,7 +173,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="flex gap-4 pt-4"
+              className="flex flex-wrap gap-3 pt-2"
             >
               <a
                 href="https://github.com/Abi2947"
@@ -204,7 +214,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="relative"
+            className="relative min-w-0"
           >
             <div className="bg-slate-900/80 backdrop-blur-sm border border-slate-700 rounded-xl overflow-hidden shadow-2xl">
               {/* Editor Header */}
@@ -231,7 +241,7 @@ export function Hero() {
                   </div>
 
                   {/* Code */}
-                  <pre className="text-slate-300 flex-grow">
+                  <pre className="text-slate-300 flex-grow overflow-x-auto">
                     <code>
                       <span className="text-purple-400">class</span>{" "}
                       <span className="text-yellow-400">ComputerEngineer</span>{" "}
@@ -248,23 +258,25 @@ export function Hero() {
                       <span className="text-slate-300">role</span> =
                       <span className="text-emerald-400">
                         {" "}
-                        "Computer Engineer"
+                        "Full Stack Developer & QA"
                       </span>
                       ;{"\n    "}
                       <span className="text-cyan-400">this</span>.
                       <span className="text-slate-300">skills</span> = [
                       {"\n      "}
                       <span className="text-emerald-400">
-                        "Machine Learning"
+                        "React / Next.js"
                       </span>
                       ,{"\n      "}
                       <span className="text-emerald-400">
-                        "Backend Development"
+                        "Node.js / Express"
                       </span>
                       ,{"\n      "}
                       <span className="text-emerald-400">
-                        "Database Engineering"
+                        "PostgreSQL / MongoDB"
                       </span>
+                      ,{"\n      "}
+                      <span className="text-emerald-400">"QA & Testing"</span>
                       {"\n    "}];
                       {"\n  "}
                       <span className="text-slate-400">{"}"}</span>
@@ -284,7 +296,7 @@ export function Hero() {
                   <span>UTF-8</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span>Ln 10, Col 1</span>
+                  <span>Ln 12, Col 1</span>
                   <span>Spaces: 2</span>
                 </div>
               </div>

@@ -20,11 +20,71 @@ export const profile = {
 
 export const skills: { group: string; items: string[] }[] = [
   { group: "languages", items: ["JavaScript", "TypeScript", "Python", "C", "C++"] },
-  { group: "frontend", items: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"] },
-  { group: "backend", items: ["Node.js", "Express", "REST APIs", "Socket.io"] },
-  { group: "databases", items: ["MySQL", "MongoDB", "Prisma"] },
-  { group: "qa", items: ["Manual & Regression Testing", "API Testing", "Bug Tracking"] },
-  { group: "tools", items: ["Git", "GitHub", "Postman"] },
+  {
+    group: "frontend",
+    items: ["React", "Next.js", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Zustand", "React Hook Form", "Zod"],
+  },
+  { group: "backend", items: ["Node.js", "Express", "REST APIs", "Socket.io", "BullMQ", "JWT / 2FA"] },
+  { group: "databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Prisma", "Redis"] },
+  { group: "qa", items: ["Playwright", "Vitest", "Testing Library", "Regression Testing", "API Testing"] },
+  { group: "devops", items: ["Docker", "GitHub Actions", "Git", "Postman", "Swagger"] },
+];
+
+/** Full stack of the Nest SMS platform (Nest Nepal), grouped by layer. */
+export const nestSmsStack: { layer: string; items: string[] }[] = [
+  {
+    layer: "frontend",
+    items: [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "shadcn/ui (Radix UI)",
+      "TanStack Query",
+      "TanStack Table",
+      "Zustand",
+      "React Hook Form",
+      "Zod",
+      "Axios",
+      "Socket.io Client",
+      "Recharts",
+      "Chart.js",
+      "GSAP",
+      "Quill",
+      "jsPDF",
+      "ExcelJS",
+    ],
+  },
+  {
+    layer: "backend",
+    items: [
+      "Node.js",
+      "Express 5",
+      "TypeScript",
+      "Prisma 7",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ + Bull Board",
+      "Socket.io (Redis adapter)",
+      "SMPP",
+      "JWT",
+      "bcrypt",
+      "Speakeasy (2FA)",
+      "Firebase Admin",
+      "Nodemailer + Handlebars",
+      "Swagger / OpenAPI",
+      "Winston",
+      "Helmet",
+      "Multer",
+      "Sharp",
+      "node-cron",
+    ],
+  },
+  {
+    layer: "testing & quality",
+    items: ["Playwright", "Vitest", "Testing Library", "ESLint", "Prettier", "Husky", "commitlint"],
+  },
+  { layer: "devops", items: ["Docker", "Docker Compose", "GitHub Actions CI/CD"] },
 ];
 
 export const experience: {
@@ -35,6 +95,8 @@ export const experience: {
   current?: boolean;
   points: string[];
   stack?: string[];
+  /** Detailed per-layer stack, shown as an expandable block. */
+  fullStack?: { layer: string; items: string[] }[];
 }[] = [
   {
     role: "Full Stack Developer & QA",
@@ -45,10 +107,11 @@ export const experience: {
     points: [
       "Build features end to end for a multi-portal SMS platform (admin, reseller and client portals)",
       "Developed bulk approve/reject workflows, KYC review, reseller transactions and live message monitoring",
-      "Write and integrate REST APIs on a Node.js / Express backend with MySQL",
-      "QA: test features across devices and browsers before release, review pull requests and fix regressions",
+      "Write and integrate REST APIs on a Node.js / Express backend with PostgreSQL, Prisma, Redis and BullMQ queues",
+      "QA: test features across devices and browsers before release (Playwright, Vitest), review pull requests and fix regressions",
     ],
-    stack: ["Next.js", "TypeScript", "Node.js", "Express", "MySQL", "Prisma", "Socket.io"],
+    stack: ["Next.js", "React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Socket.io"],
+    fullStack: nestSmsStack,
   },
   {
     role: "Freelance Full Stack Developer",
