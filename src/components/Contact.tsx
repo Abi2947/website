@@ -3,6 +3,8 @@ import { Phone, Mail, MapPin, Linkedin, Send, Terminal } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
+import { profile } from "../data/profile";
+import { CvButtons } from "./CvButtons";
 
 interface ContactFormData {
   name: string;
@@ -11,7 +13,7 @@ interface ContactFormData {
   message: string;
 }
 
-export function Contact() {
+export function Contact({ onViewCv }: { onViewCv: () => void }) {
   const {
     register,
     handleSubmit,
@@ -64,7 +66,7 @@ export function Contact() {
     {
       icon: MapPin,
       title: "location",
-      content: "Kalanki, Kathmandu",
+      content: profile.location,
     },
     {
       icon: Linkedin,
@@ -344,6 +346,9 @@ export function Contact() {
                 <span className="text-emerald-400 font-mono text-sm">
                   {"*/"}
                 </span>
+              </div>
+              <div className="mb-6">
+                <CvButtons onView={onViewCv} />
               </div>
               <div className="flex gap-3">
                 <a

@@ -24,13 +24,7 @@ export function Footer() {
             className="inline-block"
           >
             <span className="inline-block px-8 text-emerald-500/30 text-sm font-mono">
-              $ npm run build && npm start // Computer Engineer → Software
-              Developer → Backend Developer → Machine Learning Engineer → Full
-              Stack Developer → AI Researcher → Database Architect → System
-              Designer → $ npm run build && npm start // Computer Engineer →
-              Software Developer → Backend Developer → Machine Learning Engineer
-              → Full Stack Developer → AI Researcher → Database Architect →
-              System Designer →
+              $ npm run build && npm start // Computer Engineer → Full Stack Developer → QA Engineer → Backend APIs → Next.js → MERN → $ npm run build && npm start // Computer Engineer → Full Stack Developer → QA Engineer → Backend APIs → Next.js → MERN →
             </span>
           </motion.div>
         </div>
@@ -61,7 +55,7 @@ export function Footer() {
                 <span className="text-emerald-400">const</span> quickLinks = [
               </h4>
               <div className="space-y-2 pl-4">
-                {["About", "Education", "Projects", "Contact"].map((link) => (
+                {["About", "Experience", "Projects", "Education", "Contact"].map((link) => (
                   <a
                     key={link}
                     href={`#${link.toLowerCase()}`}
