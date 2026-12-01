@@ -1,17 +1,38 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Download, ExternalLink, X } from "lucide-react";
 import { CV_FILENAME, CV_URL } from "../data/profile";
 
 export function CvModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const opener = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab" || !panelRef.current) return;
+      // Keep Tab inside the dialog.
+      const items = panelRef.current.querySelectorAll<HTMLElement>("a[href], button");
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
+      opener?.focus();
     };
   }, [open, onClose]);
 
@@ -26,6 +47,7 @@ export function CvModal({ open, onClose }: { open: boolean; onClose: () => void 
       aria-label="Curriculum vitae"
     >
       <div
+        ref={panelRef}
         className="flex h-full max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -55,6 +77,7 @@ export function CvModal({ open, onClose }: { open: boolean; onClose: () => void 
               <span className="hidden sm:inline">Download</span>
             </a>
             <button
+              ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close CV"

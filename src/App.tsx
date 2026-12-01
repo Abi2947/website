@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Experience } from './components/Experience';
 import { CvModal } from './components/CvModal';
 import { Navbar } from './components/Navbar';
@@ -14,7 +14,8 @@ import { MatrixRain } from './components/MatrixRain';
 export default function App() {
   const [activeSection, setActiveSection] = useState('');
   const [cvOpen, setCvOpen] = useState(false);
-  const openCv = () => setCvOpen(true);
+  const openCv = useCallback(() => setCvOpen(true), []);
+  const closeCv = useCallback(() => setCvOpen(false), []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,7 +51,7 @@ export default function App() {
       <Education />
       <Contact onViewCv={openCv} />
       <Footer />
-      <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />
+      <CvModal open={cvOpen} onClose={closeCv} />
     </div>
   );
 }
