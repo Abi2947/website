@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { Phone, Mail, MapPin, Linkedin, Send, Terminal } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import emailjs from "@emailjs/browser";
+// import emailjs from "@emailjs/browser"; // previous EmailJS setup, see onSubmit
 import { profile } from "../data/profile";
 import { CvButtons } from "./CvButtons";
 
@@ -11,7 +11,12 @@ interface ContactFormData {
   email: string;
   subject: string;
   message: string;
+  company?: string; // honeypot, hidden from real visitors
 }
+
+// Web app URL from the Apps Script deployment (see google-apps-script/contact-form.gs)
+const CONTACT_ENDPOINT =
+  "https://script.google.com/macros/s/AKfycbz49XXXLZatuIHA4mgElr3hyI7C-Z45AP0y70mtV1ws8evytsLMsbehKBrhItZYZ4VC-Q/exec";
 
 export function Contact({ onViewCv }: { onViewCv: () => void }) {
   const {
@@ -23,22 +28,41 @@ export function Contact({ onViewCv }: { onViewCv: () => void }) {
 
   const onSubmit = async (data: ContactFormData) => {
     try {
-      // Replace these with your actual EmailJS keys
-      const serviceID = "service_5bzfn9s";
-      const templateID = "template_4t3k8j1";
-      const publicKey = "wo4kmtBeO_TbDu12m";
-
-      await emailjs.send(
-        serviceID,
-        templateID,
-        {
+      // Google Apps Script web app (google-apps-script/contact-form.gs):
+      // saves to a Google Sheet, emails me, and auto-replies to the sender.
+      // Form-encoded with no custom headers so the browser skips the CORS
+      // preflight, which Apps Script can't answer.
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        body: new URLSearchParams({
           name: data.name,
           email: data.email,
           subject: data.subject,
           message: data.message,
-        },
-        publicKey
-      );
+          company: data.company ?? "",
+        }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || result.success !== true) {
+        throw new Error(result.message || `Contact endpoint HTTP ${res.status}`);
+      }
+
+      // Previous EmailJS setup, kept for fallback:
+      // const serviceID = "service_5bzfn9s";
+      // const templateID = "template_4t3k8j1";
+      // const publicKey = "wo4kmtBeO_TbDu12m";
+      //
+      // await emailjs.send(
+      //   serviceID,
+      //   templateID,
+      //   {
+      //     name: data.name,
+      //     email: data.email,
+      //     subject: data.subject,
+      //     message: data.message,
+      //   },
+      //   publicKey
+      // );
 
       toast.success("Message sent successfully! I'll get back to you soon.");
       reset();
@@ -46,7 +70,7 @@ export function Contact({ onViewCv }: { onViewCv: () => void }) {
       toast.error(
         "Failed to send message. Please try again or email me directly."
       );
-      console.error("EmailJS error:", error);
+      console.error("Contact form error:", error);
     }
   };
 
@@ -136,6 +160,16 @@ export function Contact({ onViewCv }: { onViewCv: () => void }) {
 
               <div className="p-8">
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                  {/* Honeypot: hidden from people, bots fill it and get dropped */}
+                  <input
+                    type="text"
+                    {...register("company")}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
                   {/* Name Input */}
                   <div>
                     <label
